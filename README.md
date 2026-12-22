@@ -25,3 +25,12 @@ Mahsulot rasmlaridan AI yordamida reklama kreativlari yaratadigan Node.js sayti.
 ## API
 - `GET /api/health` — server va API kaliti sozlanganini tekshiradi.
 - `POST /api/generate` — reklama yaratadi yoki yuklangan rasmni tahrirlaydi.
+
+## Vercelga joylash
+1. GitHub repozitoriyni [Vercel](https://vercel.com/new) orqali import qiling.
+2. Framework preset uchun `Other` tanlang.
+3. Project Settings > Environment Variables bo‘limida `OPENAI_API_KEY` qiymatini kiriting.
+4. Deploy tugmasini bosing.
+5. Deploydan so‘ng `/api/health` manzilida `apiKeyConfigured: true` chiqishini tekshiring.
+
+Yaratilgan rasmlar serverless muhit uchun javob ichidagi base64 data URL sifatida uzatiladi, shuning uchun vaqtinchalik `generated/` papkasiga tayanilmaydi.

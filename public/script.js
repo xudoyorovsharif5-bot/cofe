@@ -75,7 +75,9 @@ form.addEventListener("submit", async (event) => {
     const response = await fetch("/api/generate", { method: "POST", body: data });
     const result = await response.json();
     if (!response.ok || !result.ok) throw new Error(result.error || "Noma’lum xatolik");
-    resultImage.src = `${result.imageUrl}?t=${Date.now()}`;
+    resultImage.src = result.imageUrl.startsWith("data:")
+      ? result.imageUrl
+      : `${result.imageUrl}?t=${Date.now()}`;
     resultImage.classList.remove("hidden");
     resultActions.classList.remove("hidden");
     downloadBtn.href = result.imageUrl;

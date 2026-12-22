@@ -93,9 +93,11 @@ app.post("/api/generate", upload.single("productImage"), async (req, res, next) 
     const imageData = result.data && result.data[0] && result.data[0].b64_json;
     if (!imageData) throw new Error("AI xizmatidan rasm qaytmadi.");
 
-    const filename = `ad-${Date.now()}.png`;
-    fs.writeFileSync(path.join(generatedDir, filename), Buffer.from(imageData, "base64"));
-    res.json({ ok: true, imageUrl: `/generated/${filename}`, prompt });
+    res.json({
+      ok: true,
+      imageUrl: `data:image/png;base64,${imageData}`,
+      prompt
+    });
   } catch (error) {
     next(error);
   }
@@ -116,6 +118,10 @@ app.use((err, _req, res, _next) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`AI Ad Studio: http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`AI Ad Studio: http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;
