@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101014">
+  <title>AdStudio AI — Reklama generatori</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">✳</span><span>AdStudio<span class="brand-ai"> AI</span></span></a>
+      <div class="side-label">ISH MAYDONI</div>
+      <a class="nav-item active" href="#"><span>▦</span> Reklama yaratish</a>
+      <a class="nav-item" href="#result"><span>▧</span> Natijalar</a>
+      <div class="side-bottom">
+        <div class="help-card"><span class="help-icon">✦</span><b>AI kreativ studiya</b><p>Mahsulotingiz uchun professional reklama yarating.</p></div>
+        <div class="profile"><div class="avatar">A</div><div><b>Studio</b><small>Shaxsiy ish maydoni</small></div><span class="dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div><span class="crumb">Ish maydoni</span><span class="slash">/</span><b>Reklama yaratish</b></div><div class="top-right"><span class="status-dot"></span> AI xizmatiga ulanish server orqali</div></header>
+      <section class="intro">
+        <div><div class="eyebrow"><span class="spark">✦</span> AI CREATIVE WORKSPACE</div><h1>G‘oyangizni <span>reklamaga</span><br>aylantiring.</h1><p>Mahsulot rasmini yuklang, uslubni tanlang va AI yordamida o‘ziga xos reklama yarating.</p></div>
+        <div class="intro-orb"><div class="orb-inner">✳</div></div>
+      </section>
+
+      <div class="workspace">
+        <section class="panel controls">
+          <div class="panel-heading"><div><span class="step">01</span><h2>Mahsulot ma’lumotlari</h2></div><span class="required">* Majburiy emas</span></div>
+          <form id="generatorForm">
+            <label class="field-label">Mahsulot rasmi</label>
+            <label class="upload-zone" id="uploadZone" for="productImage">
+              <input id="productImage" name="productImage" type="file" accept="image/png,image/jpeg,image/webp">
+              <span class="upload-symbol">↑</span><b>Rasmni shu yerga tashlang</b><span>yoki <u>kompyuterdan tanlang</u></span><small>PNG, JPG yoki WebP · 10 MB gacha</small>
+              <img id="preview" alt="Yuklangan mahsulot rasmi">
+            </label>
+            <div class="field"><label class="field-label" for="productName">Mahsulot nomi</label><input id="productName" name="productName" placeholder="Masalan: Premium qahva" maxlength="100"></div>
+            <div class="field"><label class="field-label" for="description">Mahsulot haqida</label><textarea id="description" name="description" rows="3" placeholder="Mahsulotning afzalliklari, ta’mi, xususiyatlari..."></textarea></div>
+            <div class="field"><label class="field-label">Reklama uslubi</label><div class="style-grid">
+              <label class="style-option selected"><input type="radio" name="style" value="premium" checked><span class="style-preview premium-preview"></span><b>Premium</b><small>Hashamatli</small></label>
+              <label class="style-option"><input type="radio" name="style" value="minimal"><span class="style-preview minimal-preview"></span><b>Minimal</b><small>Sodda va toza</small></label>
+              <label class="style-option"><input type="radio" name="style" value="nature"><span class="style-preview nature-preview"></span><b>Tabiiy</b><small>Organik</small></label>
+              <label class="style-option"><input type="radio" name="style" value="bold"><span class="style-preview bold-preview"></span><b>Jasur</b><small>Yorqin</small></label>
+              <label class="style-option"><input type="radio" name="style" value="vintage"><span class="style-preview vintage-preview"></span><b>Vintage</b><small>Retro</small></label>
+            </div></div>
+            <div class="field"><label class="field-label" for="format">Rasm formati</label><select id="format" name="format"><option value="square">Kvadrat — 1:1</option><option value="portrait">Portret — 4:5</option><option value="story">Story — 9:16</option><option value="landscape">Gorizontal — 16:9</option></select></div>
+            <div class="field"><label class="field-label" for="extraPrompt">Qo‘shimcha ko‘rsatma <span class="optional">Ixtiyoriy</span></label><textarea id="extraPrompt" name="extraPrompt" rows="3" placeholder="Masalan: qahva donalari va iliq ertalabki yorug‘lik bo‘lsin..."></textarea></div>
+            <label class="edit-toggle"><input type="checkbox" id="editMode"><span class="toggle-ui"></span><span><b>Yuklangan rasmni tahrirlash</b><small>AI mahsulot rasmini asos qilib oladi</small></span></label>
+            <button class="generate-btn" id="generateBtn" type="submit"><span>✦</span> Reklama yaratish <span class="arrow">→</span></button>
+            <p class="privacy-note">🔒 API kalitingiz serverda saqlanadi, brauzerga yuborilmaydi.</p>
+          </form>
+        </section>
+
+        <section class="panel result-panel" id="result">
+          <div class="panel-heading"><div><span class="step">02</span><h2>Natija</h2></div><span class="live-badge"><i></i> LIVE CANVAS</span></div>
+          <div class="canvas" id="canvas">
+            <div class="empty-state" id="emptyState"><div class="empty-art"><div class="art-card art-back">✦</div><div class="art-card art-front">✳</div></div><h3>Sizning reklamangiz shu yerda</h3><p>Chap tomondagi ma’lumotlarni kiriting va<br>“Reklama yaratish” tugmasini bosing.</p></div>
+            <div class="loader hidden" id="loader"><div class="loader-ring"></div><h3>AI reklama yaratyapti...</h3><p>Bu jarayon biroz vaqt olishi mumkin.</p></div>
+            <img id="resultImage" alt="AI yaratgan reklama" class="result-image hidden">
+          </div>
+          <div class="result-actions hidden" id="resultActions"><div><b>Reklama tayyor!</b><small>Natijani qurilmangizga saqlang.</small></div><a id="downloadBtn" class="download-btn" download="ai-reklama.png">↓ Yuklab olish</a></div>
+          <div class="tip"><span>✦</span><div><b>Yaxshi natija uchun maslahat</b><p>Mahsulot rasmini yorug‘ va tiniq holatda yuklang. Qo‘shimcha ko‘rsatmada fon, rang va kayfiyatni tasvirlang.</p></div></div>
+          <details class="prompt-details"><summary>AI uchun yuborilgan prompt</summary><pre id="promptText">Hozircha prompt mavjud emas.</pre></details>
+        </section>
+      </div>
+      <footer>AdStudio AI <span>·</span> AI yordamida yaratilgan kreativlar</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
