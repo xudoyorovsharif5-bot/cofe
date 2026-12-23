@@ -11,7 +11,7 @@ const PORT = Number(process.env.PORT) || 3000;
 const publicDir = path.join(__dirname, "public");
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 10 * 1024 * 1024 },
+  limits: { fileSize: 4 * 1024 * 1024 },
   fileFilter: (_req, file, cb) => {
     if (!["image/png", "image/jpeg", "image/webp"].includes(file.mimetype)) {
       return cb(new Error("Faqat PNG, JPG yoki WebP rasm yuklang."));

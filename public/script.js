@@ -56,9 +56,9 @@ fileInput.addEventListener("change", () => {
     fileInput.value = "";
     return showToast("Faqat PNG, JPG yoki WebP rasm tanlang.");
   }
-  if (file.size > 10 * 1024 * 1024) {
+  if (file.size > 4 * 1024 * 1024) {
     fileInput.value = "";
-    return showToast("Rasm hajmi 10 MB dan oshmasligi kerak.");
+    return showToast("Rasm hajmi 4 MB dan oshmasligi kerak.");
   }
   preview.src = URL.createObjectURL(file);
   uploadZone.classList.add("has-image");
