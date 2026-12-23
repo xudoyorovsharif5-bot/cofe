@@ -16,10 +16,6 @@
       "dest": "/server.js"
     },
     {
-      "src": "/generated/(.*)",
-      "dest": "/server.js"
-    },
-    {
       "src": "/(.*)",
       "dest": "/public/$1"
     }

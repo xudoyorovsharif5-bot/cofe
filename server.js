@@ -67,6 +67,12 @@ function buildPrompt({ productName, description, style, format, extraPrompt }) {
   ].filter(Boolean).join("\n");
 }
 
+function getImageSize(format) {
+  if (format === "landscape") return "1536x1024";
+  if (format === "story" || format === "portrait") return "1024x1536";
+  return "1024x1024";
+}
+
 app.post("/api/generate", upload.single("productImage"), async (req, res, next) => {
   try {
     const client = getClient();
@@ -76,16 +82,16 @@ app.post("/api/generate", upload.single("productImage"), async (req, res, next) 
 
     if (mode === "edit" && req.file) {
       result = await client.images.edit({
-        model: "gpt-image-2.6-flare",
+        model: "gpt-image-1",
         image: await toFile(req.file.buffer, req.file.originalname, { type: req.file.mimetype }),
         prompt,
-        size: format === "landscape" ? "1536x1024" : format === "story" ? "1024x1536" : "1024x1024"
+        size: getImageSize(format)
       });
     } else {
       result = await client.images.generate({
-        model: "gpt-image-2.6-flare",
+        model: "gpt-image-1",
         prompt: req.file ? `${prompt}\nUse the uploaded product image as the visual reference and preserve the product.` : prompt,
-        size: format === "landscape" ? "1536x1024" : format === "story" || format === "portrait" ? "1024x1536" : "1024x1024",
+        size: getImageSize(format),
         n: 1
       });
     }
