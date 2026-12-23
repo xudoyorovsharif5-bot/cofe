@@ -3,17 +3,12 @@ require("dotenv").config();
 const express = require("express");
 const path = require("path");
 const multer = require("multer");
-const fs = require("fs");
 const OpenAI = require("openai");
 const { toFile } = require("openai/uploads");
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const publicDir = path.join(__dirname, "public");
-const generatedDir = path.join(__dirname, "generated");
-
-fs.mkdirSync(generatedDir, { recursive: true });
-
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 10 * 1024 * 1024 },
@@ -27,7 +22,6 @@ const upload = multer({
 
 app.use(express.json({ limit: "1mb" }));
 app.use(express.static(publicDir));
-app.use("/generated", express.static(generatedDir));
 
 function getClient() {
   if (!process.env.OPENAI_API_KEY) {
