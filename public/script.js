@@ -9,7 +9,31 @@ const resultImage = document.getElementById("resultImage");
 const resultActions = document.getElementById("resultActions");
 const downloadBtn = document.getElementById("downloadBtn");
 const toast = document.getElementById("toast");
+const apiStatus = document.getElementById("apiStatus");
 let toastTimer;
+
+async function updateApiStatus() {
+  try {
+    const response = await fetch("/api/health");
+    const health = await response.json();
+    if (!response.ok || !health.ok) {
+      throw new Error("Server holatini tekshirib bo‘lmadi.");
+    }
+
+    if (health.apiKeyConfigured) {
+      apiStatus.textContent = "🔒 API kaliti serverda saqlanadi, brauzerga yuborilmaydi.";
+      apiStatus.classList.remove("api-warning");
+    } else {
+      apiStatus.textContent = "⚠️ API kaliti sozlanmagan. Vercel sozlamalarida OPENAI_API_KEY qo‘shing.";
+      apiStatus.classList.add("api-warning");
+    }
+  } catch (_error) {
+    apiStatus.textContent = "⚠️ Server holatini tekshirib bo‘lmadi. Keyinroq qayta urinib ko‘ring.";
+    apiStatus.classList.add("api-warning");
+  }
+}
+
+updateApiStatus();
 
 function showToast(message) {
   toast.textContent = message;
